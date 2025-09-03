@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ótica Vitorino - Promoção Especial</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #fafafa;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #d62828;
+    }
+
+    .brand img {
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      transition: color .3s;
+    }
+
+    nav ul li a:hover {
+      color: #d62828;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: linear-gradient(to right, #ffffff, #f9f9f9);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: #d62828;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: .75rem;
+    }
+
+    .cta-btn {
+      background: #d62828;
+      color: #fff;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: .2s;
+      display: inline-block;
+      margin-top: 1rem;
+      box-shadow: 0 6px 18px rgba(214, 40, 40, .25);
+    }
+
+    .cta-btn:hover {
+      background: #b71c1c;
+      transform: translateY(-1px);
+    }
+
+    /* estado desativado (aplicado via classe e aria-disabled) */
+    .cta-btn.is-disabled,
+    .cta-btn[aria-disabled="true"] {
+      background: #9a9aa0 !important;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+      pointer-events: none;
+      /* garante que não clique */
+    }
+
+    .countdown {
+      display: inline-block;
+      background: #d62828;
+      color: #fff;
+      font-weight: 700;
+      padding: .65rem 1.2rem;
+      border-radius: 999px;
+      margin-top: .9rem;
+      font-size: 1rem;
+      letter-spacing: .2px;
+      box-shadow: 0 4px 12px rgba(214, 40, 40, .30);
+    }
+
+    /* ---------- BENEFITS ---------- */
+    .benefits {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .benefits h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .benefits p {
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag-today {
+      background: #d62828;
+      color: #fff;
+      display: inline-block;
+      padding: .5rem 1rem;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ---------- PRODUCT (centro absoluto da mídia e texto) ---------- */
+    .product {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      justify-items: center;
+      gap: 2rem;
+      padding: 3rem 1rem;
+      background: #fff;
+      text-align: center;
+    }
+
+    .product img {
+      max-width: 420px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, .08);
+      margin: 0 auto;
+    }
+
+    .product-info {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .product-info h2 {
+      color: #d62828;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .product-info ul {
+      list-style: disc inside;
+      line-height: 1.8;
+    }
+
+    /* ---------- STEPS ---------- */
+    .steps {
+      padding: 3rem 1rem;
+      text-align: center;
+      background: #f9f9f9;
+    }
+
+    .steps h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .step-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid #eee;
+      padding: 1.5rem;
+      border-radius: 12px;
+      flex: 1 1 250px;
+      max-width: 300px;
+      transition: .2s;
+    }
+
+    .step:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info {
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      margin: .3rem 0;
+    }
+
+    .contact .cta-btn {
+      margin-top: 1rem;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #fff;
+      border-top: 1px solid #eee;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: .9rem;
+      color: #555;
+    }
+
+    footer img {
+      height: 70px;
+      width: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto .8rem auto;
+      display: block;
+    }
+
+    /* ---------- RESPONSIVO ---------- */
+    @media (max-width: 992px) {
+      .product {
+        grid-template-columns: 1fr;
+      }
+
+      .product-info {
+        text-align: center;
+      }
+
+      .product-info ul {
+        text-align: left;
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img src="otica.jpg" alt="Ótica Vitorino">
+          <span>Ótica Vitorino</span>
+        </div>
+        <ul>
+          <li><a href="#promo">Promoção</a></li>
+          <li><a href="#produto">Air Fryer</a></li>
+          <li><a href="#como">Como Participar</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="promo">
+    <h1>Só hoje: agende sua consulta e concorra a uma Air Fryer Elgin Start Fry!</h1>
+    <p>Cuide da sua visão e ainda ganhe a chance de cozinhar de forma saudável e prática.</p>
+
+   <div class="cta-container">
+     <a id="cta-btn" class="cta-btn" href="https://api.whatsapp.com/send?phone=558899048755" target="_blank" rel="noopener">Agendar Sua Consulta Agora</a>
+   </div> <!-- CTA + Contador -->
+   
+    <div class="countdown" id="countdown" aria-live="polite">⏳ termina em 00:00:00</div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits">
+    <h2>Promoção Especial</h2>
+    <p>Agende sua consulta na Ótica Vitorino hoje (<strong>03/09/2025</strong>) e participe automaticamente do sorteio.</p>
+    <span class="tag-today">Promoção válida apenas hoje</span>
+  </section>
+
+  <!-- PRODUTO -->
+  <section class="product" id="produto">
+    <img src="airfryer.jpg" alt="Air Fryer Elgin Start Fry">
+    <div class="product-info">
+      <h2>Air Fryer Elgin Start Fry</h2>
+      <ul>
+        <li>Capacidade: 3,5 L</li>
+        <li>Potência: 1.400 W</li>
+        <li>Controle de temperatura: 80 ºC a 200 ºC</li>
+        <li>Timer de até 60 minutos com aviso sonoro</li>
+        <li>Revestimento antiaderente</li>
+        <li>Grelha removível e fácil de limpar</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMO PARTICIPAR -->
+  <section class="steps" id="como">
+    <h2>Como Participar</h2>
+    <div class="step-list">
+      <div class="step">
+        <h3>Passo 1</h3>
+        <p>Agende sua consulta hoje.</p>
+      </div>
+      <div class="step">
+        <h3>Passo 2</h3>
+        <p>Compareça à Ótica Vitorino.</p>
+      </div>
+      <div class="step">
+        <h3>Passo 3</h3>
+        <p>Você já estará concorrendo ao sorteio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <h2>Fale Conosco</h2>
+    <div class="contact-info">
+      <p><strong>Instagram:</strong> @oticavitorino.ipu</p>
+      <p><strong>Telefone:</strong> +55 (88) 9904-8755</p>
+      <p><strong>Endereço:</strong> R. Padre Corrêa, 1197 - Centro, Ipu - CE</p>
+      <p><strong>Referência:</strong> Em frente à Macavi de Ipu</p>
+    </div>
+    <a href="https://api.whatsapp.com/send?phone=558899048755" target="_blank" rel="noopener" class="cta-btn">Falar Agora</a>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <img src="otica.jpg" alt="Ótica Vitorino">
+    <p>Promoção válida somente hoje (03/09/2025). Sorteio realizado posteriormente. Consulte regulamento na loja.</p>
+  </footer>
+
+  <!-- SCRIPT: Contador regressivo + desativação do CTA -->
+  <script>
+    const countdownEl = document.getElementById("countdown");
+    const ctaBtn = document.getElementById("cta-btn");
+
+    // Usa horário de Fortaleza (-03:00) para evitar erro de fuso em alguns navegadores
+    const promoEnd = new Date("2025-09-03T23:59:59-03:00").getTime();
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function disableCTA() {
+      ctaBtn.classList.add("is-disabled");
+      ctaBtn.setAttribute("aria-disabled", "true");
+      ctaBtn.textContent = "Promoção Encerrada";
+      ctaBtn.removeAttribute("href");
+      ctaBtn.removeAttribute("target");
+      ctaBtn.removeAttribute("rel");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = promoEnd - now;
+
+      if (diff <= 0) {
+        countdownEl.textContent = "⏳ Promoção encerrada";
+        disableCTA();
+        return;
+      }
+
+      const dayMs = 24 * 60 * 60 * 1000;
+      const hourMs = 60 * 60 * 1000;
+      const minMs = 60 * 1000;
+
+      const days = Math.floor(diff / dayMs);
+      diff %= dayMs;
+      const hours = Math.floor(diff / hourMs);
+      diff %= hourMs;
+      const minutes = Math.floor(diff / minMs);
+      const seconds = Math.floor((diff % minMs) / 1000);
+
+      if (days > 0) {
+        countdownEl.textContent = `⏳ termina em ${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+      } else {
+        countdownEl.textContent = `⏳ termina em ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+      }
+    }
+
+    // Estado inicial seguro (caso o usuário abra após o fim)
+    (function init() {
+      if (Date.now() >= promoEnd) {
+        countdownEl.textContent = "⏳ Promoção encerrada";
+        disableCTA();
+      } else {
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      }
+    })();
+  </script>
+</body>
+
+</html>
